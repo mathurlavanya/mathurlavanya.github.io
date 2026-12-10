@@ -51,6 +51,23 @@ h2{margin:0;font-size:30px;letter-spacing:-.02em;line-height:1.15}
 .trait{border-top:3px solid var(--accent);background:var(--card);border-radius:0 0 12px 12px;padding:20px 22px;box-shadow:0 0 0 1px var(--line) inset}
 .trait b{font-size:19px}.trait p{margin:6px 0 0;color:var(--ink-3);font-size:16px}
 
+/* Desirable / feasible / viable */
+.dfv{display:flex;flex-wrap:wrap;align-items:center;gap:28px 40px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+.dfv-art{flex:0 0 220px;width:220px;height:auto;max-width:100%}
+.dfv-art .hex path{mix-blend-mode:multiply;opacity:.92}
+.dfv-art .h-d{fill:#F5B83D}.dfv-art .h-f{fill:#E9579B}.dfv-art .h-v{fill:var(--accent)}
+.dfv-art .sweet circle{fill:#fff;stroke:var(--ink);stroke-width:2.5}
+.dfv-art text{font:600 14px var(--sans);fill:var(--ink)}
+.dfv-body{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.dfv-lede{margin:0;color:var(--ink-2);font-size:17px}
+.dfv-list{margin:0;display:flex;flex-direction:column;gap:10px}
+.dfv-list div{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:baseline}
+.dfv-list dt{font-weight:700;display:flex;align-items:center;gap:8px}
+.dfv-list dd{margin:0;color:var(--ink-3);font-size:16px}
+.sw{width:12px;height:12px;border-radius:3px;flex:none}.sw.d{background:#F5B83D}.sw.f{background:#E9579B}.sw.v{background:var(--accent)}
+.dfv-sweet{margin:2px 0 0;font-weight:700;font-size:18px;color:var(--ink)}
+@media(max-width:600px){.dfv{padding:20px}.dfv-art{flex-basis:180px;width:180px;margin:0 auto}.dfv-list div{grid-template-columns:1fr;gap:2px}}
+
 /* Work */
 .case{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:28px;display:flex;flex-direction:column;gap:14px}
 .case h3{margin:0;font-size:26px;letter-spacing:-.01em}.case p{margin:0;color:var(--ink-3);font-size:18px}
@@ -77,6 +94,21 @@ h2{margin:0;font-size:30px;letter-spacing:-.02em;line-height:1.15}
 .jobs li{display:grid;grid-template-columns:minmax(220px,1fr) 1.4fr 70px;gap:4px 28px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
 .jobs p{margin:0;color:var(--ink-3);font-size:16px}
 .jobs small{font:13px var(--mono);color:var(--muted);text-align:right}
+
+/* Community photos (collapsed by default) */
+.community{border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.community summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:14px 18px;font-size:16px;color:var(--ink-3)}
+.community summary::-webkit-details-marker{display:none}
+.community summary b{color:var(--ink)}
+.community .see{font-weight:600;color:var(--accent);font-size:15px;white-space:nowrap}
+.community .see::after{content:"↓";display:inline-block;margin-left:5px;transition:transform .2s}
+.community .when-open,.community[open] .when-closed{display:none}.community[open] .when-open{display:inline}
+.community[open] .see::after{transform:rotate(180deg)}
+.community[open] summary{border-bottom:1px solid var(--line)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px 18px 18px}
+.gallery figure{margin:0}
+.gallery img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 30%;border-radius:10px;background:var(--soft)}
+.gallery figcaption{margin-top:6px;font-size:13px;color:var(--muted)}
 
 /* Skills */
 .chips{display:flex;flex-wrap:wrap;gap:8px;font-size:15px}
@@ -183,7 +215,7 @@ nav a:not(.btn){display:none}
 .stats .wrap{grid-template-columns:1fr 1fr;gap:20px 16px}.stat b{font-size:32px}
 .jobs li{grid-template-columns:1fr auto}.jobs p{grid-column:1/-1;grid-row:2}
 }
-@media(max-width:600px){.kit{padding:24px 14px}.bag svg{width:160px}.insight{padding:20px}.insight dl div{grid-template-columns:1fr;gap:2px}}
+@media(max-width:600px){.gallery{grid-template-columns:repeat(2,1fr);gap:10px;padding:14px}.kit{padding:24px 14px}.bag svg{width:160px}.insight{padding:20px}.insight dl div{grid-template-columns:1fr;gap:2px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none}.bag svg{animation:none!important}.bag .flap,.bag .tools rect,.pouch{transition:none!important}}
 
 /* Ask-about-me chat */
