@@ -35,7 +35,10 @@ h1{margin:0;font-size:clamp(36px,5.6vw,60px);line-height:1.05;letter-spacing:-.0
 /* Stats */
 .stats{border-block:1px solid var(--line);background:var(--card)}
 .stats .wrap{padding-top:26px;padding-bottom:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px}
-.stat b{display:block;font-size:38px;letter-spacing:-.03em;color:var(--accent);line-height:1.15}.stat span{font-size:15px;color:var(--ink-3)}
+.stat b{display:block;font-size:38px;letter-spacing:-.03em;color:var(--accent);line-height:1.15}.stat span{display:block;font-size:15px;color:var(--ink-3)}
+.stat small{display:block;margin-top:2px;font:12px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button.btn{font-family:inherit;background:none;cursor:pointer}
 
 /* Sections */
 section.block{padding-top:72px;display:flex;flex-direction:column;gap:24px}
@@ -82,6 +85,7 @@ footer .btn.light{background:#fff;color:var(--ink);border-color:#fff}footer .btn
 nav a:not(.btn){display:none}
 .wrap{padding:0 16px}.hero{padding-top:40px;padding-bottom:48px;flex-direction:column;align-items:flex-start;gap:24px}.headshot{width:120px;height:120px;border-radius:50%;object-position:50% 25%}h2{font-size:26px}
 .case{padding:22px}.case.mini{padding:16px 22px}
+.stats .wrap{grid-template-columns:1fr 1fr;gap:20px 16px}.stat b{font-size:32px}
 .jobs li{grid-template-columns:1fr auto}.jobs p{grid-column:1/-1;grid-row:2}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
