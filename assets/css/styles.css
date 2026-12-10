@@ -30,6 +30,7 @@ nav a:not(.btn){color:var(--ink);text-decoration:none;padding:8px 0}nav a:not(.b
 .status{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .dot{width:8px;height:8px;border-radius:50%;background:#1F9D55;flex:none}
 h1{margin:0;font-size:clamp(36px,5.6vw,60px);line-height:1.05;letter-spacing:-.03em;max-width:780px}
+h1 em{font-style:normal;color:var(--accent)}
 .lede{margin:0;font-size:19px;color:var(--ink-3);max-width:600px}
 .auth{margin:-6px 0 0;font-size:15px;font-weight:500;color:var(--ink-2)}.auth span{color:#1F9D55;font-weight:700;margin-right:4px}
 
