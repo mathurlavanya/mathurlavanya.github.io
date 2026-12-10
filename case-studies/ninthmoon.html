@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NinthMoon UX teardown — Lavanya Mathur</title>
-<meta name="description" content="Independent UX teardown of NinthMoon’s reproductive care journey: heuristic evaluation anchored to a journey map, with patient-centered redesign recommendations. By Lavanya Mathur.">
+<meta name="description" content="Independent UX teardown of NinthMoon’s period-logging flow: a heuristic evaluation anchored to a journey map, with three key insights and prioritized fixes. By Lavanya Mathur.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="NinthMoon UX teardown — Lavanya Mathur">
-<meta property="og:description" content="Reducing friction in a sensitive healthcare journey.">
+<meta property="og:description" content="Logging a period should take 5 seconds. Three insights on why it doesn’t, and how to fix it.">
 <meta property="og:url" content="https://mathurlavanya.github.io/case-studies/ninthmoon.html">
 <meta property="og:image" content="https://mathurlavanya.github.io/assets/img/headshot.jpg">
 <meta name="twitter:card" content="summary">
@@ -34,42 +34,94 @@
 <section class="wrap cs-hero">
 <a class="back" href="../#work">← All work</a>
 <div class="tags"><span class="tag blue">UX teardown · Healthcare</span><span class="tag">2026</span></div>
-<h1>Reducing friction in NinthMoon’s reproductive care journey</h1>
-<p class="lede">A self-directed audit of a sensitive healthcare experience: where do patients get confused, anxious or stuck, and what would fix it?</p>
+<h1>Logging a period should take 5 seconds. In NinthMoon, it doesn’t.</h1>
+<p class="lede">An independent teardown of NinthMoon’s period-logging flow: Nielsen’s 10 heuristics applied screen by screen along the user’s journey.</p>
 <dl class="facts">
 <div><dt>Type</dt><dd>Independent case study</dd></div>
-<div><dt>Focus</dt><dd>Patient journey friction</dd></div>
-<div><dt>Methods</dt><dd>Heuristic evaluation · journey map</dd></div>
-<div><dt>Outcome</dt><dd>Redesign recommendations</dd></div>
+<div><dt>Flow</dt><dd>Logging a period start</dd></div>
+<div><dt>Methods</dt><dd>Journey map · Nielsen’s 10 heuristics</dd></div>
+<div><dt>Output</dt><dd>3 decisions · phased roadmap</dd></div>
 </dl>
 </section>
 
 <section class="wrap cs-section">
-<h2>Approach</h2>
-<p>A heuristic evaluation on its own can read like a random list of bugs. So I anchored it to a <strong>journey map</strong> and walked the app in order. At each step of the cycle-logging flow I asked: <em>which usability heuristics are violated or supported right here?</em></p>
-<ol class="phases">
-<li><span>01</span><b>Map the journey</b><p>Laid out the end-to-end patient flow as a timeline.</p></li>
-<li><span>02</span><b>Evaluate each step</b><p>Applied usability heuristics phase by phase.</p></li>
-<li><span>03</span><b>Recommend fixes</b><p>Prioritized changes that reduce anxiety and delay.</p></li>
+<h2>The job to be done</h2>
+<p class="jtbd">“I want to record that my period started today, in under 5 seconds, without thinking.”</p>
+<p>Users log first thing in the morning, mid-cramp or distracted. It happens about 12 times a year, and that one date anchors <strong>every prediction</strong> the app makes: fertile window, cycle phase, PMS warnings. Friction here isn’t cosmetic. It erodes the product’s core value.</p>
+</section>
+
+<section class="wrap cs-section">
+<h2>The journey: friction rises at every step</h2>
+<ol class="journey">
+<li><span class="lvl mid">Confused</span><b>Screen 1 · Home</b><p>Information clutter. “I just want to log my period.”</p></li>
+<li><span class="lvl high">Frustrated</span><b>Screen 2 · Cycle details</b><p>Raw date fields and manual cycle-length entry.</p></li>
+<li><span class="lvl high">Very frustrated</span><b>Screen 3 · Calendar</b><p>Hunting for the date; no feedback after tapping it.</p></li>
 </ol>
 </section>
 
 <section class="wrap cs-section">
-<h2>Key recommendations</h2>
-<div class="recs">
-<div><b>Clearer onboarding</b><p>Set expectations up front so first use doesn’t feel like guesswork.</p></div>
-<div><b>Transparent status</b><p>Always show where the patient is in their care and what happens next.</p></div>
-<div><b>Empathetic errors</b><p>Error states that reassure and guide instead of blame.</p></div>
-<div><b>Lower cognitive load</b><p>Fewer steps and decisions during emotionally charged tasks.</p></div>
+<h2>Three insights, three decisions</h2>
+<p>Every fix has a cost. For each insight I weighed what the user needs, what the business needs, and what I’d give up.</p>
+<div class="insights">
+
+<article class="insight">
+<div class="insight-head"><span class="num">01</span><h3>Make logging the home screen’s only job, then earn engagement after it</h3></div>
+<div class="heur"><span>Aesthetic &amp; minimalist design</span><span>Flexibility &amp; efficiency</span><span>Recognition over recall</span></div>
+<dl>
+<div><dt>User</dt><dd>Mid-cramp, they can’t find “Log period”. Affirmations, chat tips and a symptom dropdown compete for the top of the screen.</dd></div>
+<div><dt>Business</dt><dd>Every abandoned log is a missing data point, and the predictions the product sells get worse with each one.</dd></div>
+<div class="d"><dt>Decision</dt><dd>One “+ Log period” button above the fold. Affirmations and chat tips move to the moment <em>right after</em> a log (“Day 1: here’s what to expect”), where they’re timely instead of in the way.</dd></div>
+<div class="t"><dt>Trade-off</dt><dd>Engagement features lose prime placement and may lose views. I’d accept that because they now show up with context, and I’d track them as a guardrail rather than assume.</dd></div>
+<div><dt>Measure</dt><dd>Time-to-log ↓ and log completion ↑, with engagement-card views as a guardrail.</dd></div>
+</dl>
+</article>
+
+<article class="insight">
+<div class="insight-head"><span class="num">02</span><h3>Show users where they are, but never more certainty than the data has</h3></div>
+<div class="heur"><span>Visibility of system status</span><span class="sev">High friction on all 3 screens</span></div>
+<dl>
+<div><dt>User</dt><dd>No cycle day or phase on screen, and tapping a date gives no feedback that predictions changed.</dd></div>
+<div><dt>Business</dt><dd>If users can’t see the system working, they don’t trust it, and trust is why they come back each cycle.</dd></div>
+<div class="d"><dt>Decision</dt><dd>A cycle banner (“Day 14 · Follicular”), a live “Predictions updated” confirmation, and predictions on the calendar labeled with their basis (“based on 4 past cycles”).</dd></div>
+<div class="t"><dt>Trade-off</dt><dd>Bold predictions feel more useful but invite over-trust. That’s risky in reproductive health, where people may act on a fertile-window estimate. I’d show confidence openly, even if it looks less impressive.</dd></div>
+<div><dt>Measure</dt><dd>Return rate during predicted-period windows ↑; support tickets about “wrong predictions” ↓.</dd></div>
+</dl>
+</article>
+
+<article class="insight">
+<div class="insight-head"><span class="num">03</span><h3>Protect the data with soft warnings, not hard walls</h3></div>
+<div class="heur"><span>Error prevention</span><span>Consistency &amp; standards</span><span>Match with real world</span></div>
+<dl>
+<div><dt>User</dt><dd>A cycle length of 1 or 100 saves silently, “08/03/2026” means different dates in the U.S. and India, and predicted dates look editable.</dd></div>
+<div><dt>Business</dt><dd>One bad entry quietly corrupts every downstream prediction, and the user blames the app, not the typo.</dd></div>
+<div class="d"><dt>Decision</dt><dd>Hard-block only the impossible (an end date before the start). Unusual values like a 19-day cycle get a gentle “Confirm or edit?”. Dates read “Aug 3, 2026”; predictions become a read-only badge.</dd></div>
+<div class="t"><dt>Trade-off</dt><dd>Validation adds a tap to a flow I’m trying to shorten, and strict limits would wrongly reject real bodies (PCOS, postpartum, perimenopause). Unusual isn’t invalid, so warnings confirm instead of block.</dd></div>
+<div><dt>Measure</dt><dd>Prediction error (predicted vs. logged start) ↓; warning-override rate tells me if a threshold is wrong.</dd></div>
+</dl>
+</article>
+
+</div>
+</section>
+
+<section class="wrap cs-section">
+<h2>How I’d ship it</h2>
+<ol class="phases">
+<li><span>Now · low effort</span><b>Quick wins</b><p>Log button above the fold, natural dates, read-only prediction badge, soft warnings.</p></li>
+<li><span>Next · medium effort</span><b>Build trust</b><p>Cycle banner, live status confirmation, predictions on the calendar with confidence.</p></li>
+<li><span>Later · high effort</span><b>Automate</b><p>Calculate cycle length from logged dates, keeping a manual override for irregular cycles.</p></li>
+</ol>
+<div class="metrics">
+<div><b>Time-to-log</b><span>seconds from app open to a confirmed log</span><small>North star</small></div>
+<div><b>Completion</b><span>logs started vs. confirmed</span><small>Primary</small></div>
+<div><b>Guardrails</b><span>engagement-card views · prediction error</span><small>Don’t break these</small></div>
 </div>
 </section>
 
 <section class="wrap cs-section">
 <h2>What it shows</h2>
-<p>Healthcare products have to balance clinical efficiency with deep human empathy. This teardown is how I practice spotting friction that erodes trust and delays care.</p>
-<div class="chips"><span>UX research</span><span>Heuristic evaluation</span><span>Journey mapping</span><span>Competitive analysis</span><span>Healthcare UX</span><span>Figma</span></div>
-<p class="note"><strong>Scope:</strong> done solo; ideally this would be validated with 3–5 users. Not affiliated with or endorsed by NinthMoon; all trademarks belong to their owners.</p>
-<a class="more" href="https://app.notion.com/p/Ninth-Moon-UX-Teardown-3cf45bb09cd28079bcdade010db45296?source=copy_link" target="_blank" rel="noopener">See the full step-by-step teardown in Notion ↗</a>
+<div class="chips"><span>Product judgment &amp; trade-offs</span><span>Impact vs. effort prioritization</span><span>Phased roadmap</span><span>North-star &amp; guardrail metrics</span><span>Heuristic evaluation</span><span>Journey mapping</span><span>Jobs to be done</span><span>Healthcare UX</span></div>
+<p class="note"><strong>Scope:</strong> done solo; ideally validated with 3–5 users. Independent educational study, not affiliated with or endorsed by NinthMoon; all trademarks belong to their owners.</p>
+<a class="more" href="https://app.notion.com/p/Ninth-Moon-UX-Teardown-3cf45bb09cd28079bcdade010db45296?source=copy_link" target="_blank" rel="noopener">See every screen and heuristic in the full Notion teardown ↗</a>
 </section>
 
 <nav class="wrap next" aria-label="More work">

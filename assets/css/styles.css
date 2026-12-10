@@ -123,12 +123,33 @@ h2{margin:0;font-size:30px;letter-spacing:-.02em;line-height:1.15}
 .phases b{display:block;margin-top:6px;font-size:18px}.phases p{margin:6px 0 0;font-size:15px;color:var(--ink-3)}
 .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 .metrics div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
-.metrics b{display:block;font-size:32px;letter-spacing:-.03em;color:var(--accent);line-height:1.15}
+.metrics b{display:block;font-size:clamp(22px,3vw,32px);letter-spacing:-.03em;color:var(--accent);line-height:1.15}
 .metrics span{display:block;font-size:15px;color:var(--ink-3)}
 .metrics small{display:block;margin-top:4px;font:12px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 .recs div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
 .recs b{font-size:17px}.recs p{margin:6px 0 0;font-size:15px;color:var(--ink-3)}
+.jtbd{font-size:22px!important;line-height:1.4;font-weight:600;color:var(--ink)!important;border-left:3px solid var(--accent);padding-left:18px}
+.journey{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;counter-reset:j}
+.journey li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.journey b{display:block;margin-top:10px;font-size:17px}.journey p{margin:4px 0 0;font-size:15px;color:var(--ink-3)}
+.lvl{display:inline-block;font:500 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+.lvl.mid{background:#FFF4DB;color:#7A5300}.lvl.high{background:#FDE7E7;color:#9B1C1C}
+.insights{display:flex;flex-direction:column;gap:16px}
+.insight{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;display:flex;flex-direction:column;gap:14px}
+.insight-head{display:flex;align-items:baseline;gap:14px}
+.insight .num{font:500 14px var(--mono);color:var(--accent)}
+.insight h3{margin:0;font-size:22px;line-height:1.25;letter-spacing:-.01em}
+.heur{display:flex;flex-wrap:wrap;gap:6px;font:12px var(--mono)}
+.heur span{padding:4px 10px;border-radius:999px;background:var(--accent-tint);color:var(--accent-dark)}
+.heur .sev{background:#FDE7E7;color:#9B1C1C}
+.insight dl{margin:0;display:grid;gap:10px}
+.insight dl div{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:baseline}
+.insight dl .d,.insight dl .t{padding:10px 12px;border-radius:10px;margin:2px -12px}
+.insight dl .d{background:#EAF6EF}.insight dl .d dt{color:#1F7A45}
+.insight dl .t{background:#FFF7E6}.insight dl .t dt{color:#7A5300}
+.insight dt{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.insight dd{margin:0;font-size:16px;color:var(--ink-2)}
 .label{margin:6px 0 -6px!important;font:500 12px var(--mono)!important;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)!important}
 .note{font-size:14px!important;color:var(--muted)!important}
 .next{padding-top:56px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
@@ -146,10 +167,10 @@ footer .btn.light{background:#fff;color:var(--ink);border-color:#fff}footer .btn
 
 @media(max-width:680px){
 nav a:not(.btn){display:none}
-.wrap{padding:0 16px}.hero{padding-top:40px;padding-bottom:48px;flex-direction:column;align-items:flex-start;gap:24px}.headshot{width:120px;height:120px;border-radius:50%;object-position:50% 25%}h2{font-size:26px}
+.wrap{padding-left:16px;padding-right:16px}.hero{padding-top:40px;padding-bottom:48px;flex-direction:column;align-items:flex-start;gap:24px}.headshot{width:120px;height:120px;border-radius:50%;object-position:50% 25%}h2{font-size:26px}
 .case{padding:22px}.case.mini{padding:16px 22px}
 .stats .wrap{grid-template-columns:1fr 1fr;gap:20px 16px}.stat b{font-size:32px}
 .jobs li{grid-template-columns:1fr auto}.jobs p{grid-column:1/-1;grid-row:2}
 }
-@media(max-width:600px){.kit{padding:24px 14px}.bag svg{width:160px}}
+@media(max-width:600px){.kit{padding:24px 14px}.bag svg{width:160px}.insight{padding:20px}.insight dl div{grid-template-columns:1fr;gap:2px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bag svg{animation:none!important}.bag .flap,.bag .tools rect,.pouch{transition:none!important}}
