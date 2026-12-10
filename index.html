@@ -24,7 +24,7 @@
 <div class="wrap">
 <a class="brand" href="#top"><span class="logo" aria-hidden="true">LM</span>Lavanya Mathur</a>
 <nav aria-label="Primary">
-<a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+<a href="#work">Work</a><a href="#experience">Experience</a><a href="#toolkit">Toolkit</a><a href="#contact">Contact</a>
 <a class="btn small primary" href="assets/Lavanya_Mathur_Resume.pdf" download="Lavanya_Mathur_Resume.pdf">Résumé</a>
 </nav>
 </div>
@@ -65,10 +65,10 @@
 <li><span>Define</span>PRDs &amp; HIPAA/FHIR backlog</li>
 <li><span>Deliver</span>MVP scoped with AI/ML eng · Figma flows</li>
 </ol>
-<a class="more" href="https://lavanyamathurportfolio.app/projects/form" target="_blank" rel="noopener">Read the case study ↗</a>
+<a class="more" href="case-studies/line-of-sight.html">Read the case study →</a>
 </article>
-<a class="case mini" href="https://lavanyamathurportfolio.app/projects/verve" target="_blank" rel="noopener">
-<span><b>NinthMoon UX teardown</b> · reducing friction in a reproductive care journey</span><span class="more">View ↗</span>
+<a class="case mini" href="case-studies/ninthmoon.html">
+<span><b>NinthMoon UX teardown</b> · reducing friction in a reproductive care journey</span><span class="more">View →</span>
 </a>
 </section>
 
@@ -91,10 +91,44 @@
 </div>
 </section>
 
-<section class="wrap block" aria-labelledby="skills">
-<h2 id="skills">Skills</h2>
-<div class="chips">
-<span>User research</span><span>PRDs</span><span>Roadmapping</span><span>A/B testing</span><span>Figma</span><span>Jira</span><span>Amplitude</span><span>SQL</span><span>AI evals</span><span>Claude Code</span><span>FHIR · HIPAA</span><span>Agile</span>
+<section id="toolkit" class="wrap block" aria-labelledby="toolkit-title">
+<div class="kit-head">
+<h2 id="toolkit-title">My product toolkit</h2>
+<p>Everything I bring to a product team, packed and ready. Open the bag.</p>
+</div>
+<div class="kit">
+<button class="bag" type="button" aria-expanded="false" aria-controls="kit-items">
+<svg viewBox="0 0 240 210" aria-hidden="true" focusable="false">
+<path class="handle" d="M80 72 V52 a40 40 0 0 1 80 0 V72" />
+<g class="tools">
+<rect class="t1" x="70" y="96" width="14" height="70" rx="3" />
+<rect class="t2" x="104" y="92" width="32" height="70" rx="4" />
+<rect class="t3" x="152" y="98" width="18" height="60" rx="9" />
+</g>
+<rect class="body" x="24" y="76" width="192" height="124" rx="18" />
+<rect class="stitch" x="34" y="86" width="172" height="104" rx="12" />
+<g class="flap">
+<path d="M24 94 a18 18 0 0 1 18 -18 h156 a18 18 0 0 1 18 18 v22 q-96 36 -192 0 z" />
+<rect class="clasp" x="108" y="114" width="24" height="18" rx="5" />
+</g>
+</svg>
+<span class="bag-label">Open my toolkit</span>
+</button>
+
+<div id="kit-items" class="kit-items" hidden>
+<div class="pouch" style="--i:0"><div class="pouch-head"><span class="mono">Discovery &amp; research</span><b>7</b></div>
+<ul><li>User interviews</li><li>Persona &amp; journey mapping</li><li>Usability testing</li><li>Heuristic evaluation</li><li>Dscout</li><li>Qualtrics</li><li>NotebookLM</li></ul></div>
+<div class="pouch" style="--i:1"><div class="pouch-head"><span class="mono">Strategy &amp; delivery</span><b>7</b></div>
+<ul><li>PRDs</li><li>Roadmapping</li><li>Prioritization</li><li>Agile / Scrum</li><li>Jira</li><li>Notion</li><li>Trello</li></ul></div>
+<div class="pouch" style="--i:2"><div class="pouch-head"><span class="mono">Design &amp; prototyping</span><b>5</b></div>
+<ul><li>Figma</li><li>Wireframing</li><li>Task &amp; wire flows</li><li>Miro</li><li>Lovable</li></ul></div>
+<div class="pouch" style="--i:3"><div class="pouch-head"><span class="mono">Data &amp; experimentation</span><b>5</b></div>
+<ul><li>A/B testing</li><li>SQL (MySQL)</li><li>Amplitude</li><li>Tableau</li><li>Excel (advanced)</li></ul></div>
+<div class="pouch" style="--i:4"><div class="pouch-head"><span class="mono">AI product building</span><b>5</b></div>
+<ul><li>AI evals &amp; error analysis</li><li>Context engineering</li><li>Multi-agent systems</li><li>Claude Code</li><li>n8n</li></ul></div>
+<div class="pouch" style="--i:5"><div class="pouch-head"><span class="mono">Healthcare domain</span><b>3</b></div>
+<ul><li>FHIR</li><li>SMART on FHIR</li><li>HIPAA</li></ul></div>
+</div>
 </div>
 <p class="edu-line"><strong>Northwestern</strong> M.S. PDDM ’27 · <strong>NMIMS</strong> MBA · Certified in Healthcare Interoperability for PMs</p>
 </section>
@@ -114,6 +148,22 @@
 </div>
 </footer>
 <script>
+(function () {
+  var bag = document.querySelector('.bag'), kit = bag.parentNode,
+      items = document.getElementById('kit-items'), label = bag.querySelector('.bag-label');
+  bag.addEventListener('click', function () {
+    var open = bag.getAttribute('aria-expanded') !== 'true';
+    bag.setAttribute('aria-expanded', open);
+    label.textContent = open ? 'Close my toolkit' : 'Open my toolkit';
+    if (open) {
+      items.hidden = false;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { kit.classList.add('open'); }); });
+    } else {
+      kit.classList.remove('open');
+      items.hidden = true;
+    }
+  });
+})();
 document.getElementById('copy-email').addEventListener('click', function () {
   var btn = this, status = document.getElementById('copy-status');
   navigator.clipboard.writeText(btn.dataset.email).then(function () {
