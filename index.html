@@ -34,9 +34,10 @@
 <section class="wrap hero">
 <img class="headshot" src="assets/img/headshot.jpg" alt="Portrait of Lavanya Mathur" width="600" height="900">
 <div class="hero-main">
-<div class="status"><span class="dot" aria-hidden="true"></span>Open to Associate PM roles · Chicago, IL</div>
+<div class="status"><span class="dot" aria-hidden="true"></span>Open to full-time &amp; contract APM roles · 2027 · Chicago</div>
 <h1>I turn complex, human problems into products people use.</h1>
 <p class="lede">Northwestern M.S. Product Design &amp; Development Management ’27. Healthcare and AI product work, built across India, Canada and the U.S.</p>
+<p class="auth"><span aria-hidden="true">✓</span> Authorized to work in the U.S. · No sponsorship required, now or in the future</p>
 <div class="btns">
 <a class="btn primary" href="assets/Lavanya_Mathur_Resume.pdf" download="Lavanya_Mathur_Resume.pdf">Download résumé</a>
 <a class="btn" href="mailto:mathurlavanya17@gmail.com">Email me</a>
@@ -57,7 +58,7 @@
 <section id="work" class="wrap block">
 <h2>Featured work</h2>
 <article class="case">
-<div class="tags"><span class="tag blue">Healthcare · AI</span><span class="tag">2026</span></div>
+<div class="tags"><span class="tag blue">Healthcare · AI</span><span class="tag">Apr – Sep 2026</span></div>
 <h3>Line of Sight</h3>
 <p>An analytics platform showing healthcare leaders which training investments actually drive results.</p>
 <ol class="steps">
@@ -94,10 +95,10 @@
 <section id="toolkit" class="wrap block" aria-labelledby="toolkit-title">
 <div class="kit-head">
 <h2 id="toolkit-title">My product toolkit</h2>
-<p>Everything I bring to a product team, packed and ready. Open the bag.</p>
+<p>Everything I bring to a product team, packed and ready.</p>
 </div>
-<div class="kit">
-<button class="bag" type="button" aria-expanded="false" aria-controls="kit-items">
+<div class="kit open">
+<button class="bag" type="button" aria-expanded="true" aria-controls="kit-items">
 <svg viewBox="0 0 240 210" aria-hidden="true" focusable="false">
 <path class="handle" d="M80 72 V52 a40 40 0 0 1 80 0 V72" />
 <g class="tools">
@@ -112,10 +113,10 @@
 <rect class="clasp" x="108" y="114" width="24" height="18" rx="5" />
 </g>
 </svg>
-<span class="bag-label">Open my toolkit</span>
+<span class="bag-label">Pack it up</span>
 </button>
 
-<div id="kit-items" class="kit-items" hidden>
+<div id="kit-items" class="kit-items">
 <div class="pouch" style="--i:0"><div class="pouch-head"><span class="mono">Discovery &amp; research</span><b>7</b></div>
 <ul><li>User interviews</li><li>Persona &amp; journey mapping</li><li>Usability testing</li><li>Heuristic evaluation</li><li>Dscout</li><li>Qualtrics</li><li>NotebookLM</li></ul></div>
 <div class="pouch" style="--i:1"><div class="pouch-head"><span class="mono">Strategy &amp; delivery</span><b>7</b></div>
@@ -151,10 +152,9 @@
 (function () {
   var bag = document.querySelector('.bag'), kit = bag.parentNode,
       items = document.getElementById('kit-items'), label = bag.querySelector('.bag-label');
-  bag.addEventListener('click', function () {
-    var open = bag.getAttribute('aria-expanded') !== 'true';
+  function setOpen(open) {
     bag.setAttribute('aria-expanded', open);
-    label.textContent = open ? 'Close my toolkit' : 'Open my toolkit';
+    label.textContent = open ? 'Pack it up' : 'Open my toolkit';
     if (open) {
       items.hidden = false;
       requestAnimationFrame(function () { requestAnimationFrame(function () { kit.classList.add('open'); }); });
@@ -162,7 +162,16 @@
       kit.classList.remove('open');
       items.hidden = true;
     }
-  });
+  }
+  bag.addEventListener('click', function () { setOpen(bag.getAttribute('aria-expanded') !== 'true'); });
+  // Skills stay visible and searchable; the bag just plays its unpacking animation the first time it scrolls into view.
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    kit.classList.remove('open');
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { kit.classList.add('open'); io.disconnect(); }
+    }, { threshold: 0.35 });
+    io.observe(kit);
+  }
 })();
 document.getElementById('copy-email').addEventListener('click', function () {
   var btn = this, status = document.getElementById('copy-status');
