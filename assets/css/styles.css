@@ -99,6 +99,7 @@ h2{margin:0;font-size:30px;letter-spacing:-.02em;line-height:1.15}
 .kit-items{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .pouch{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;opacity:0;transform:translateY(-24px) scale(.96);transition:opacity .4s ease,transform .5s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(.25s + var(--i) * .07s)}
 .kit.open .pouch{opacity:1;transform:none}
+.pouch.wide{grid-column:1/-1}
 .pouch-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .pouch-head .mono{color:var(--accent-dark)}
 .pouch-head b{font:500 12px var(--mono);background:var(--accent-tint);color:var(--accent-dark);border-radius:999px;padding:2px 9px}
