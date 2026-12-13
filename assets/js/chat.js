@@ -13,7 +13,7 @@
       next: ['auth', 'project', 'contact'] },
     { id: 'auth', q: 'Does she need visa sponsorship?',
       k: ['visa', 'sponsor', 'sponsorship', 'authorization', 'authorized', 'work permit', 'eligible', 'h1b', 'citizen', 'green card', 'legal'],
-      a: 'No. Lavanya is authorized to work in the U.S. and does not require sponsorship, now or in the future.',
+      a: 'No. Lavanya is awaiting authorization to work in the U.S. and will not require sponsorship, now or in the future.',
       next: ['roles', 'contact'] },
     { id: 'project', q: 'What’s her strongest project?',
       k: ['project', 'strongest', 'best', 'case study', 'portfolio', 'line of sight', 'work sample', 'example'],
