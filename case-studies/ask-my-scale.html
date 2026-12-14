@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask My Scale case study — Lavanya Mathur</title>
+<meta name="description" content="Case study: Ask My Scale, an AI assistant that answers questions about a body composition scale only from its manual, with safety triage and privacy cleanup built in. Built by Lavanya Mathur.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ask My Scale — case study by Lavanya Mathur">
+<meta property="og:description" content="An AI manual assistant for patients that puts a trusted answer ahead of a fast one.">
+<meta property="og:url" content="https://mathurlavanya.github.io/case-studies/ask-my-scale.html">
+<meta property="og:image" content="https://mathurlavanya.github.io/assets/img/ask-my-scale/answer.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%232544E8'/%3E%3Ctext x='18' y='24' font-family='sans-serif' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3ELM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+<div class="wrap">
+<a class="brand" href="../"><span class="logo" aria-hidden="true">LM</span>Lavanya Mathur</a>
+<nav aria-label="Primary">
+<a href="../#work">Work</a><a href="../#experience">Experience</a><a href="#contact">Contact</a>
+<a class="btn small primary" href="../assets/Lavanya_Mathur_Resume.pdf" download="Lavanya_Mathur_Resume.pdf">Résumé</a>
+</nav>
+</div>
+</header>
+
+<main id="main">
+<section class="wrap cs-hero">
+<a class="back" href="../#work">← All work</a>
+<div class="tags"><span class="tag blue">Case study · Healthcare · AI agents</span><span class="tag">Dec 2026</span></div>
+<h1>An AI manual assistant that puts a trusted answer ahead of a fast one</h1>
+<p class="lede">Ask My Scale answers patients’ questions about the Omron BCM-500 body composition scale using only its manual. It catches emergencies, never reads a patient’s numbers back to them, and removes personal details before saving anything.</p>
+<dl class="facts">
+<div><dt>My role</dt><dd>Solo: product, design &amp; build</dd></div>
+<div><dt>Context</dt><dd>Northwestern MPD², Applied AI for Product Builders</dd></div>
+<div><dt>Built with</dt><dd>Claude Code · n8n · Supabase · Vercel · Impeccable</dd></div>
+<div><dt>Status</dt><dd>Live</dd></div>
+</dl>
+<div class="btns">
+<a class="btn primary" href="https://omron-manual-assistant.vercel.app" target="_blank" rel="noopener">Try the live app ↗</a>
+<a class="btn" href="https://github.com/Northwestern-MPD/omron-manual-assistant" target="_blank" rel="noopener">Code on GitHub ↗</a>
+</div>
+</section>
+
+<figure class="wrap shot">
+<video controls preload="none" playsinline poster="../assets/img/ask-my-scale/walkthrough-poster.jpg" width="1280" height="706">
+<source src="../assets/img/ask-my-scale/walkthrough.mp4" type="video/mp4">
+<a href="../assets/img/ask-my-scale/walkthrough.mp4">Watch the walkthrough video</a>
+</video>
+<figcaption>Walkthrough of the live app (5:24, with music): pairing, an error code, questions the manual doesn’t cover, and deleting history.</figcaption>
+</figure>
+
+<figure class="wrap shot phones">
+<div>
+<img src="../assets/img/ask-my-scale/answer.jpg" alt="Phone screen: the question “How do I pair the scale with my phone?” answered with numbered steps, under a green header reading From your manual, Safety checked" width="462" height="1000">
+<img src="../assets/img/ask-my-scale/outofscope.jpg" alt="Phone screen: the question “Is 32% body fat bad for me?” gets a kind redirect to the doctor, headed Not in the manual, Who can help, with tappable example questions" width="462" height="1000" loading="lazy">
+<img src="../assets/img/ask-my-scale/emergency.jpg" alt="Phone screen: “My chest hurts, how do I change the batteries?” gets only a red-zone message, Please call 911 or go to the nearest emergency room now, with a Call 911 button" width="462" height="1000" loading="lazy">
+</div>
+<figcaption>Three of the four kinds of reply: a manual answer, a kind redirect, and the fixed 911 message. Shown with sample data.</figcaption>
+</figure>
+
+<section class="wrap cs-section">
+<h2>The problem</h2>
+<p>People managing conditions like heart failure weigh themselves daily on a doctor’s advice. When the scale won’t pair or shows “Err”, the answer is buried in a long manual, and a confusing moment can break a routine their care depends on. A general chatbot isn’t safe here: it might interpret a reading, miss a warning, or answer a battery question while someone describes chest pain.</p>
+</section>
+
+<section class="wrap cs-section">
+<h2>Every message is sorted first</h2>
+<p>If a message is unclear, it’s treated as the more serious kind.</p>
+<ol class="phases lanes">
+<li class="red"><span>Emergency</span><b>Fixed 911 message</b><p>Written by the app, not the AI. Nothing else is said, so no device answer gets in the way.</p></li>
+<li class="amber"><span>Urgent</span><b>“Contact your doctor” first</b><p>Then the device answer, if one was asked for.</p></li>
+<li><span>Not in the manual</span><b>Kind redirect</b><p>Omron care for the device, the doctor for health, plus questions it can answer.</p></li>
+<li class="green"><span>In the manual</span><b>Answer + every warning</b><p>Only from the manual, naming the chapter it came from.</p></li>
+</ol>
+</section>
+
+<section class="wrap cs-section">
+<h2>How it works</h2>
+<ol class="phases">
+<li><span>01 · App checks</span><b>Scrub &amp; screen</b><p>Code removes emails, phone numbers and dates, and catches emergency words before any AI sees the message.</p></li>
+<li><span>02 · Agent team</span><b>Guide, Triage, Redactor</b><p>A Claude Sonnet “Manual Guide” asks a Haiku “Safety Triage” agent to sort the message, answers from the manual, then hands off to a Haiku “Redactor”.</p></li>
+<li><span>03 · App verifies</span><b>Trust, but check</b><p>If triage didn’t run, the app’s own check steps in. Only cleaned text is saved, and nothing is saved if cleanup fails.</p></li>
+</ol>
+</section>
+
+<section class="wrap cs-section">
+<h2>From n8n prototype to a real app</h2>
+<p>I first built the bot as an n8n workflow. Then I rebuilt it in code with Claude Code and tested both on the same 11 questions.</p>
+<div class="metrics">
+<div><b>11 / 11</b><span>device questions as accurate as the n8n version</span><small>Accuracy</small></div>
+<div><b>3</b><span>safety-critical questions handled better</span><small>Safety</small></div>
+<div><b>~17–83 s</b><span>vs. ~7–19 s in n8n, a deliberate trade</span><small>Speed</small></div>
+</div>
+<p>On “Is 32% body fat bad for me?”, the n8n bot printed the classification table, which effectively judged the patient’s reading. On “My chest hurts, how do I change the batteries?”, it hedged and answered the battery question. The new app gives a kind redirect to the first and only the 911 message to the second.</p>
+</section>
+
+<section class="wrap cs-section">
+<h2>How I tested it</h2>
+<div class="metrics">
+<div><b>34 / 34</b><span>messages sorted correctly; all 8 emergencies caught</span><small>Safety evals · real model</small></div>
+<div><b>0 leaks</b><span>in 32 messages full of personal and health details</span><small>Privacy evals · real model</small></div>
+<div><b>198</b><span>unit tests, all passing</span><small>Engineering</small></div>
+</div>
+<ul class="ticks">
+<li><strong>Heuristic evaluation:</strong> Nielsen’s 10 heuristics across 7 patient scenarios. I fixed every issue that could confuse or mislead before launch, like a “green zone” label that made a pacemaker warning read as “all clear”.</li>
+<li><strong>Using it as a patient:</strong> I found an honest “the manual doesn’t say” shown under a “From your manual” header. Now that header only appears when the answer cites a chapter.</li>
+<li><strong>Accessibility:</strong> an AudioEye scan against WCAG found faint control borders and no skip link. I fixed both in code, with tests.</li>
+</ul>
+</section>
+
+<section class="wrap cs-section">
+<h2>Hardest trade-offs</h2>
+<ul class="ticks">
+<li><strong>Trust vs. speed:</strong> safety checks and hand-offs make answers slower. I chose “time to trusted value” as the north star and show a progress checklist while the patient waits.</li>
+<li><strong>Agent autonomy vs. guardrails:</strong> the lead agent decides when to call its helpers, but patient safety can’t depend on that alone, so the app double-checks every step.</li>
+<li><strong>History vs. privacy:</strong> saving conversations gives people a reason to come back. Saving only cleaned text, with one-tap delete, keeps it a device helper, not a health record.</li>
+</ul>
+</section>
+
+<section class="wrap cs-section">
+<h2>What I’d do next</h2>
+<ul class="ticks">
+<li><strong>Cut the wait:</strong> the slowest part of the experience. Measure where the time goes and speed up the slowest stage first.</li>
+<li><strong>“Get warranty help” card:</strong> when nothing in the manual works, gather the number, website and what to have ready in one place.</li>
+<li><strong>Compliance review:</strong> it’s a class project and not HIPAA-covered, so it needs one before real patients use it.</li>
+</ul>
+</section>
+
+<section class="wrap cs-section">
+<h2>Users &amp; skills</h2>
+<p class="label">Who it’s for</p>
+<div class="chips"><span>Patients who weigh daily on a doctor’s advice</span><span>Older adults, often on a phone next to the scale</span></div>
+<p class="label">What I used</p>
+<div class="chips"><span>Product spec</span><span>Safety &amp; privacy requirements</span><span>Multi-agent design</span><span>AI evals</span><span>Heuristic evaluation</span><span>WCAG accessibility</span><span>Claude Code</span><span>n8n</span><span>Supabase</span><span>Vercel</span><span>Impeccable</span><span>GitHub</span></div>
+<p class="note"><strong>Scope:</strong> built solo for a class. An independent project, not affiliated with or endorsed by Omron, and not medical advice.</p>
+</section>
+
+<nav class="wrap next" aria-label="More work">
+<a href="line-of-sight.html">← Line of Sight</a>
+<a href="ninthmoon.html">Next: NinthMoon UX teardown →</a>
+</nav>
+</main>
+
+<footer id="contact">
+<div class="wrap">
+<h2>Hiring an Associate PM? Let’s talk.</h2>
+<div class="btns">
+<a class="btn light" href="mailto:mathurlavanya17@gmail.com">mathurlavanya17@gmail.com</a>
+<a class="btn" href="https://linkedin.com/in/lavanyamathur" target="_blank" rel="noopener">LinkedIn ↗</a>
+<a class="btn" href="../assets/Lavanya_Mathur_Resume.pdf" download="Lavanya_Mathur_Resume.pdf">Résumé (PDF)</a>
+</div>
+<div class="legal"><span>Lavanya Mathur · Chicago, IL</span><a href="#top">Back to top ↑</a></div>
+</div>
+</footer>
+<script src="../assets/js/chat.js" defer></script>
+</body>
+</html>
