@@ -28,6 +28,7 @@
     { id: 'zebra', q: 'What is she working on now?',
       k: ['right now', 'current', 'currently', 'zebra', 'capstone', 'ongoing', 'working on', 'latest', '~now'],
       a: 'An industry capstone with Zebra Technologies through Northwestern. Discovery is done: 24 interviews narrowed the work to one clear problem, a beachhead persona and their journey, and competitive mapping and market sizing pointed to a potential opportunity. Next up is concept design and solutioning.',
+      link: ['/case-studies/zebra.html', 'Read the Zebra capstone case study'],
       next: ['project', 'how'] },
     { id: 'pm', q: 'What product experience does she have?',
       k: ['pm experience', 'product experience', 'intern', 'internship', 'northstarz', 'novelio', 'shipped', 'air india', 'sats', '~experience', '~worked'],
