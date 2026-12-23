@@ -56,6 +56,15 @@ h2{margin:0;font-size:30px;letter-spacing:-.02em;line-height:1.15}
 .step-card ul.chips li{padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-size:14px;color:var(--ink-2)}
 .step-card .backward{padding:12px 14px;border-left:3px solid var(--accent);background:var(--accent-tint);border-radius:0 8px 8px 0;color:var(--ink-2)}
 .step-card .backward b{color:var(--ink)}
+.evidence{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-bottom:16px;display:flex;flex-direction:column;gap:14px}
+.evidence .label{margin:0!important}
+.evidence-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.evidence-grid figure{margin:0}
+.evidence-grid img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:var(--soft);border:1px solid var(--line);border-radius:10px}
+.evidence-grid a:hover img{border-color:var(--accent)}
+.evidence-grid figcaption{margin-top:8px;font-size:14px;color:var(--ink-3)}
+.evidence-grid figcaption b{color:var(--ink)}
+@media(max-width:700px){.evidence{padding:18px}.evidence-grid{grid-template-columns:1fr}}
 .traits{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
 .trait{border-top:3px solid var(--accent);background:var(--card);border-radius:0 0 12px 12px;padding:20px 22px;box-shadow:0 0 0 1px var(--line) inset}
 .trait b{font-size:19px}.trait p{margin:6px 0 0;color:var(--ink-3);font-size:16px}
