@@ -91,8 +91,17 @@ h2{margin:0;font-size:30px;letter-spacing:-.02em;line-height:1.15}
 
 /* Experience */
 .jobs{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
-.jobs li{display:grid;grid-template-columns:minmax(220px,1fr) 1.4fr 70px;gap:4px 28px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.jobs>li{display:grid;grid-template-columns:minmax(220px,1fr) 1.4fr 70px;gap:4px 28px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
 .jobs p{margin:0;color:var(--ink-3);font-size:16px}
+.job-body{display:flex;flex-direction:column;gap:8px}
+.spot{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.spot li{position:relative;padding-left:22px;font-size:16px;color:var(--ink-2)}
+.spot li::before{content:"★";position:absolute;left:0;top:1px;font-size:13px;color:var(--accent)}
+.job-more summary{list-style:none;cursor:pointer;display:inline-block;font-weight:600;font-size:15px;color:var(--accent)}
+.job-more summary::-webkit-details-marker{display:none}
+.job-more summary::after{content:"↓";display:inline-block;margin-left:5px;transition:transform .2s}
+.job-more[open] summary::after{transform:rotate(180deg)}
+.job-more p{margin:8px 0 0}
 .jobs small{font:13px var(--mono);color:var(--muted);text-align:right}
 
 /* Community photos (collapsed by default) */
@@ -215,7 +224,7 @@ nav a:not(.btn){display:none}
 .wrap{padding-left:16px;padding-right:16px}.hero{padding-top:40px;padding-bottom:48px;flex-direction:column;align-items:flex-start;gap:24px}.headshot{width:120px;height:120px;border-radius:50%;object-position:50% 25%}h2{font-size:26px}
 .case{padding:22px}.case.mini{padding:16px 22px}
 .stats .wrap{grid-template-columns:1fr 1fr;gap:20px 16px}.stat b{font-size:32px}
-.jobs li{grid-template-columns:1fr auto}.jobs p{grid-column:1/-1;grid-row:2}
+.jobs>li{grid-template-columns:1fr auto}.jobs .job-body{grid-column:1/-1;grid-row:2}
 }
 @media(max-width:600px){.gallery{grid-template-columns:repeat(2,1fr);gap:10px;padding:14px}.kit{padding:24px 14px}.bag svg{width:160px}.insight{padding:20px}.insight dl div{grid-template-columns:1fr;gap:2px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none}.bag svg{animation:none!important}.bag .flap,.bag .tools rect,.pouch{transition:none!important}}

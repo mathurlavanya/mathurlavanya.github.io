@@ -31,7 +31,7 @@
       next: ['project', 'how'] },
     { id: 'pm', q: 'What product experience does she have?',
       k: ['pm experience', 'product experience', 'intern', 'internship', 'northstarz', 'novelio', 'shipped', 'air india', 'sats', '~experience', '~worked'],
-      a: 'As a Product Intern at Northstarz.AI she co-owned an AI recruitment dashboard from concept to shipped feature and ran evals that took the model’s predictability score to 90%. At Air India SATS she led a rollout across 3 departments that raised NPS by 70%.',
+      a: 'As a Product Intern at Northstarz.AI she co-owned an AI recruitment dashboard from concept to shipped feature and ran evals that took the model’s predictability score to 90%. At Air India SATS, a product-adjacent role in B2B SaaS and service learning products, she rolled out a learning product that raised the Net Promoter Score of high-value clients by 70%.',
       next: ['project', 'ai', 'skills'] },
     { id: 'ai', q: 'What AI experience does she have?',
       k: ['ai', 'artificial', 'llm', 'machine learning', 'ml', 'eval', 'evals', 'rag', 'agent', 'agents', 'claude', 'gpt', 'prompt', 'genai'],
