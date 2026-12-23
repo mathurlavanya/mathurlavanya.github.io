@@ -56,6 +56,12 @@ h2{margin:0;font-size:30px;letter-spacing:-.02em;line-height:1.15}
 .step-card ul.chips li{padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-size:14px;color:var(--ink-2)}
 .step-card .backward{padding:12px 14px;border-left:3px solid var(--accent);background:var(--accent-tint);border-radius:0 8px 8px 0;color:var(--ink-2)}
 .step-card .backward b{color:var(--ink)}
+.card-shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.card-shots figure{margin:0}
+.card-shots img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--soft);border:1px solid var(--line);border-radius:10px}
+.card-shots a:hover img{border-color:var(--accent)}
+.card-shots figcaption{margin-top:8px;font-size:14px;color:var(--ink-3)}
+.card-shots figcaption b{color:var(--ink)}
 .evidence{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-bottom:16px;display:flex;flex-direction:column;gap:14px}
 .evidence .label{margin:0!important}
 .evidence-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
