@@ -143,10 +143,11 @@
 <p class="dfv-sweet">I build where all three overlap, and find my way to answer all three questions.</p>
 </div>
 </div>
+<p class="story-lede">Every project follows the same story: <b>understand the people</b>, <b>decide what’s worth building</b>, then hand engineers a <b>prioritized backlog</b>.</p>
 <div class="approach">
-<article class="step-card">
-<span class="mono">01 · Desirability first</span>
-<h3>Is the problem worth solving?</h3>
+<details class="step-card">
+<summary><span class="mono">01 · Understand users</span><h3>Is the problem worth solving?</h3><p class="teaser">Desirability first: I test whether people want it before anything else.</p><span class="see"><span class="when-closed">See how</span><span class="when-open">Show less</span></span></summary>
+<div class="step-body">
 <p>Desirability comes first. If nobody wants it, technical feasibility and business viability don’t matter, so I test desirability before anything else.</p>
 <p>I use targeted, low-cost discovery to learn which problems actually matter to users and whether a solution is wanted:</p>
 <ul class="chips"><li>Quick prototypes</li><li>Fast secondary research with LLM tools like NotebookLM</li><li>Activity-based interviews</li></ul>
@@ -157,16 +158,30 @@
 <figure><a href="assets/img/approach/cloudresearch-targeting.jpg" target="_blank" rel="noopener"><img src="assets/img/approach/cloudresearch-targeting.jpg" alt="CloudResearch demographic targeting screen for choosing participant demographics and quotas" loading="lazy"></a><figcaption><b>Participant targeting:</b> setting demographic quotas in CloudResearch so we hear from the right users.</figcaption></figure>
 </div>
 <a class="more" href="https://northwestern.pdx1.qualtrics.com/jfe/preview/previewId/a06e4efc-48a7-43ff-8b9a-d550639297fc/SV_bqmcjq8ryEMSQDk?Q_CHL=preview" target="_blank" rel="noopener">Preview a Qualtrics survey we built to find the problem through ambiguity ↗</a>
-</article>
-<article class="step-card">
-<span class="mono">02 · Viability &amp; feasibility, together</span>
-<h3>Can we build it, and does it move the business?</h3>
+</div>
+</details>
+<details class="step-card">
+<summary><span class="mono">02 · Viability &amp; feasibility</span><h3>Can we build it, and does it move the business?</h3><p class="teaser">I check the build with engineers and designers, and tie every feature to a business KPI.</p><span class="see"><span class="when-closed">See how</span><span class="when-open">Show less</span></span></summary>
+<div class="step-body">
 <p>For me, business viability and technical feasibility go hand in hand. Feasibility means in-depth conversations with the engineers and designers who do the build, and feature logs that tie every feature to the KPIs and success metrics the product is built for.</p>
 <div class="card-shots">
 <figure><a href="assets/img/approach/los-idd.jpg" target="_blank" rel="noopener"><img src="assets/img/approach/los-idd.jpg" alt="First page of the Line of Sight Interface Design Document by Lavanya Mathur, version MVP-V3, June 17, 2026, with a document control table and Section 1: Use Case and Business Context" loading="lazy"></a><figcaption><b>Interface Design Document:</b> how I decide whether a product decision is worth building.</figcaption></figure>
 <figure><a href="assets/img/approach/los-modules.jpg" target="_blank" rel="noopener"><img src="assets/img/approach/los-modules.jpg" alt="Architecture diagram: Olivia logs in and selects a workspace module. The Enterprise Sales module uses CRM and LMS uploads, revenue and deals context, and win rate per hours formulas. The Healthcare Operations module uses billing and clinical LMS uploads, denials and staff risk context, and denials per hours formulas" loading="lazy"></a><figcaption><b>Model context architecture:</b> each Line of Sight module gives the AI its own data, context and formulas.</figcaption></figure>
 </div>
-</article>
+</div>
+</details>
+<details class="step-card">
+<summary><span class="mono">03 · Prioritize for the build</span><h3>What do engineers build first?</h3><p class="teaser">I turn research into a ranked backlog engineers can start on, with the reason for each item.</p><span class="see"><span class="when-closed">See how</span><span class="when-open">Show less</span></span></summary>
+<div class="step-body">
+<p>Once a problem is worth solving and realistic to build, I turn what I learned into a prioritized backlog: PRDs, user stories and feature specs, ranked by impact and effort, each tied to the success metric it should move.</p>
+<p>Engineers and designers get a clear build order, and the user reason behind every item.</p>
+<ul class="chips"><li>PRDs &amp; user stories</li><li>Impact vs. effort</li><li>MoSCoW</li><li>Feature logs tied to KPIs</li><li>Success metrics</li></ul>
+<div class="card-shots one">
+<figure><a href="case-studies/ninthmoon.html"><img src="assets/img/ninthmoon/prioritization-matrix.jpg" alt="NinthMoon impact vs. effort matrix sorting UX recommendations into quick wins, strategic bets, minor polish and deprioritized items" loading="lazy"></a><figcaption><b>NinthMoon:</b> every recommendation plotted by impact and effort to set what ships first.</figcaption></figure>
+</div>
+<p class="examples"><b>Also:</b> a HIPAA/FHIR-ready backlog for Line of Sight, and feature lists for engineering and design at Northstarz.AI.</p>
+</div>
+</details>
 </div>
 <div class="traits">
 <div class="trait"><b>Empathetic</b><p>I start with people, through in-depth interviews and conversations. I validate what I hear with surveys, and think about scalability from the user’s problem outward.</p></div>

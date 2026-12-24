@@ -47,8 +47,20 @@ section.block{padding-top:72px;display:flex;flex-direction:column;gap:24px}
 h2{margin:0;font-size:30px;letter-spacing:-.02em;line-height:1.15}
 
 /* How I work */
-.approach{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:16px;align-items:start}
-.step-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;display:flex;flex-direction:column;gap:12px}
+.approach{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:16px;align-items:start}
+.story-lede{margin:0 0 16px;font-size:18px;color:var(--ink-2);max-width:760px}.story-lede b{color:var(--ink)}
+.step-card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:0 0 14px 14px}
+.step-card summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:8px;padding:22px 24px}
+.step-card summary::-webkit-details-marker{display:none}
+.step-card .teaser{margin:0;color:var(--ink-3);font-size:16px}
+.step-card .see{font-weight:600;color:var(--accent);font-size:15px;margin-top:2px}
+.step-card .see::after{content:"↓";display:inline-block;margin-left:5px;transition:transform .2s}
+.step-card .when-open,.step-card[open] .when-closed{display:none}.step-card[open] .when-open{display:inline}
+.step-card[open] .see::after{transform:rotate(180deg)}
+.step-card:hover{border-color:var(--accent)}
+.step-body{display:flex;flex-direction:column;gap:12px;padding:0 24px 24px}
+.card-shots.one{grid-template-columns:1fr}
+.step-card .examples{font-size:15px}
 .step-card .mono{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 .step-card h3{margin:0;font-size:21px;letter-spacing:-.01em}
 .step-card p{margin:0;color:var(--ink-3);font-size:16px}
