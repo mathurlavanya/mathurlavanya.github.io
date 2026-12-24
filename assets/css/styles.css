@@ -211,6 +211,8 @@ h2{margin:0;font-size:30px;letter-spacing:-.02em;line-height:1.15}
 .jtbd{font-size:22px!important;line-height:1.4;font-weight:600;color:var(--ink)!important;border-left:3px solid var(--accent);padding-left:18px}
 .journey{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;counter-reset:j}
 .journey li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.journey img{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:14px;background:#1e3a4f}
+@media(max-width:600px){.journey img{max-width:200px}}
 .journey b{display:block;margin-top:10px;font-size:17px}.journey p{margin:4px 0 0;font-size:15px;color:var(--ink-3)}
 .lvl{display:inline-block;font:500 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
 .lvl.mid{background:#FFF4DB;color:#7A5300}.lvl.high{background:#FDE7E7;color:#9B1C1C}
