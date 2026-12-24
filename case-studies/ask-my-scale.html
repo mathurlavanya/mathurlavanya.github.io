@@ -39,7 +39,7 @@
 <dl class="facts">
 <div><dt>My role</dt><dd>Solo: product, design &amp; build</dd></div>
 <div><dt>Context</dt><dd>Northwestern MPD², Applied AI for Product Builders</dd></div>
-<div><dt>Built with</dt><dd>Claude Code · n8n · Supabase · Vercel · Impeccable</dd></div>
+<div><dt>Built with</dt><dd>Claude Code · n8n · Supabase · Vercel · Impeccable design tool</dd></div>
 <div><dt>Status</dt><dd>Live</dd></div>
 </dl>
 <div class="btns">
@@ -53,7 +53,7 @@
 <source src="../assets/img/ask-my-scale/walkthrough.mp4" type="video/mp4">
 <a href="../assets/img/ask-my-scale/walkthrough.mp4">Watch the walkthrough video</a>
 </video>
-<figcaption>Walkthrough of the live app (5:31, with music): the privacy notice, pairing, an emergency, a worrying symptom, questions the manual doesn’t cover, error codes and deleting history.</figcaption>
+<figcaption>Walkthrough of the live app: the privacy notice, pairing, an emergency, a worrying symptom, questions the manual doesn’t cover, error codes and deleting history.</figcaption>
 </figure>
 
 <figure class="wrap shot phones">
@@ -93,10 +93,14 @@
 <section class="wrap cs-section">
 <h2>From n8n prototype to a real app</h2>
 <p>I first built the bot as an n8n workflow. Then I rebuilt it in code with Claude Code and tested both on the same 11 questions.</p>
+<figure class="shot">
+<a href="../assets/img/ask-my-scale/n8n-rag.jpg" target="_blank" rel="noopener"><img src="../assets/img/ask-my-scale/n8n-rag.jpg" alt="n8n workflow for the prototype. A RAG ingestion section lists the manual’s files from GitHub, keeps the Markdown files, downloads them, splits them into chunks with a recursive character text splitter, embeds them with OpenAI and stores them in a Supabase vector store. Below, a chat trigger feeds an AI agent that uses an Anthropic chat model and searches the Supabase vector store as a tool." width="1294" height="732" loading="lazy"></a>
+<figcaption>The n8n prototype was a RAG pipeline. Top: the manual’s Markdown files are pulled from GitHub, split into chunks, embedded and stored in a Supabase vector store. Bottom: a Claude-powered agent answers chat messages by searching that store.</figcaption>
+</figure>
 <div class="metrics">
 <div><b>11 / 11</b><span>device questions as accurate as the n8n version</span><small>Accuracy</small></div>
 <div><b>3</b><span>safety-critical questions handled better</span><small>Safety</small></div>
-<div><b>~17–83 s</b><span>vs. ~7–19 s in n8n, a deliberate trade</span><small>Speed</small></div>
+<div><b>~17–83 s</b><span>vs. ~7–19 s in n8n, a deliberate trade. Time to trusted value matters more than speed here: safety checks add time, but answers stay accurate, with zero privacy leaks or misleading information.</span><small>Speed</small></div>
 </div>
 <p>On “Is 32% body fat bad for me?”, the n8n bot printed the classification table, which effectively judged the patient’s reading. On “My chest hurts, how do I change the batteries?”, it hedged and answered the battery question. The new app gives a kind redirect to the first and only the 911 message to the second.</p>
 </section>
@@ -138,7 +142,7 @@
 <p class="label">Who it’s for</p>
 <div class="chips"><span>Patients who weigh daily on a doctor’s advice</span><span>Older adults, often on a phone next to the scale</span></div>
 <p class="label">What I used</p>
-<div class="chips"><span>Product spec</span><span>Safety &amp; privacy requirements</span><span>Multi-agent design</span><span>AI evals</span><span>Heuristic evaluation</span><span>WCAG accessibility</span><span>Claude Code</span><span>n8n</span><span>Supabase</span><span>Vercel</span><span>Impeccable</span><span>GitHub</span></div>
+<div class="chips"><span>Product spec</span><span>Safety &amp; privacy requirements</span><span>Multi-agent design</span><span>AI evals</span><span>Heuristic evaluation</span><span>WCAG accessibility</span><span>RAG pipeline</span><span>Embeddings &amp; vector search</span><span>Prompt engineering</span><span>Claude Code</span><span>n8n</span><span>Supabase</span><span>Supabase Vector Store</span><span>Vercel</span><span>Impeccable design tool</span><span>GitHub</span></div>
 <p class="note"><strong>Scope:</strong> built solo for a class. An independent project, not affiliated with or endorsed by Omron, and not medical advice.</p>
 </section>
 

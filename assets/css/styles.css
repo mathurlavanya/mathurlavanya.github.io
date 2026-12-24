@@ -190,6 +190,7 @@ h2{margin:0;font-size:30px;letter-spacing:-.02em;line-height:1.15}
 .facts dt{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .facts dd{margin:2px 0 0;font-weight:600;font-size:16px}
 .shot{margin-top:16px;margin-bottom:0}
+.cs-section .shot{margin:0}
 .shot video{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#000;box-shadow:0 12px 32px -18px rgba(17,19,23,.35)}
 .shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 12px 32px -18px rgba(17,19,23,.35)}
 .shot figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
