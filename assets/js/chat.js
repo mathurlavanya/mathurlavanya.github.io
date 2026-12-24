@@ -40,7 +40,7 @@
       next: ['scale', 'skills'] },
     { id: 'health', q: 'Does she know healthcare?',
       k: ['healthcare', 'health', 'medical', 'hospital', 'clinical', 'hipaa', 'fhir', 'medtech', 'femtech', 'patient'],
-      a: 'Yes. She holds a certificate in Healthcare Interoperability for PMs (HIPAA, FHIR, SMART on FHIR), built compliance requirements into Line of Sight, and did a UX teardown of NinthMoon’s reproductive-care app.',
+      a: 'Yes. She built HIPAA, FHIR and SMART on FHIR compliance requirements into Line of Sight, built Ask My Scale for patients using a connected health device, and did a UX teardown of NinthMoon’s reproductive-care app.',
       link: ['/case-studies/ninthmoon.html', 'See the NinthMoon teardown'],
       next: ['project', 'skills'] },
     { id: 'skills', q: 'What tools and skills does she use?',

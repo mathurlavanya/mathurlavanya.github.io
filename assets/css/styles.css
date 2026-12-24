@@ -47,7 +47,7 @@ section.block{padding-top:72px;display:flex;flex-direction:column;gap:24px}
 h2{margin:0;font-size:30px;letter-spacing:-.02em;line-height:1.15}
 
 /* How I work */
-.approach{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:16px}
+.approach{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:16px;align-items:start}
 .step-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;display:flex;flex-direction:column;gap:12px}
 .step-card .mono{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 .step-card h3{margin:0;font-size:21px;letter-spacing:-.01em}
