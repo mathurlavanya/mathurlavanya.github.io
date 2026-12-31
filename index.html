@@ -51,7 +51,7 @@
 <div class="stat"><b>50+</b><span>discovery interviews</span></div>
 <div class="stat"><b>+70%</b><span>increase in Net Promoter Score</span></div>
 <div class="stat"><b>90%</b><span>model predictability via synthetic data and evals</span></div>
-<div class="stat"><b>20+</b><span>experiences redesigned using product mental models</span></div>
+<div class="stat"><b>20+</b><span>digital &amp; in-person experiences improved at Air India SATS</span></div>
 </div>
 </section>
 
@@ -248,6 +248,11 @@
 <div class="legal"><span>Lavanya Mathur · Chicago, IL</span><a href="#top">Back to top ↑</a></div>
 </div>
 </footer>
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+<div class="lb-bar"><button type="button" class="btn small primary lb-back">← Back to the page</button><a class="lb-full" href="#" target="_blank" rel="noopener">Open full size ↗</a></div>
+<img alt="">
+<p class="lb-cap"></p>
+</dialog>
 <script>
 (function () {
   var bag = document.querySelector('.bag'), kit = bag.parentNode,
@@ -272,6 +277,23 @@
     }, { threshold: 0.35 });
     io.observe(kit);
   }
+})();
+(function () {
+  // Screenshots in "How I work" open in an on-page viewer with a way back, instead of a bare image tab.
+  var dlg = document.getElementById('lightbox');
+  if (!dlg || !dlg.showModal) return;
+  var img = dlg.querySelector('img'), cap = dlg.querySelector('.lb-cap'), full = dlg.querySelector('.lb-full');
+  document.querySelectorAll('.card-shots a[href$=".jpg"], .card-shots a[href$=".png"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var thumb = a.querySelector('img'), fc = a.closest('figure').querySelector('figcaption');
+      img.src = a.getAttribute('href'); img.alt = thumb ? thumb.alt : '';
+      cap.innerHTML = fc ? fc.innerHTML : ''; full.href = a.getAttribute('href');
+      dlg.showModal();
+    });
+  });
+  dlg.querySelector('.lb-back').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
 })();
 document.getElementById('copy-email').addEventListener('click', function () {
   var btn = this, status = document.getElementById('copy-status');

@@ -303,3 +303,9 @@ nav a:not(.btn){display:none}
 .lanes li.amber{border-top-color:#D99100}.lanes li.amber span{color:#7A5300}
 .lanes li.green{border-top-color:#1F7A45}.lanes li.green span{color:#1F7A45}
 @media(max-width:600px){.phones>div{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.phones img{scroll-snap-align:start}}
+.lightbox{width:min(1100px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 24px 64px -24px rgba(17,19,23,.5)}
+.lightbox::backdrop{background:rgba(17,19,23,.6)}
+.lb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;position:sticky;top:0}
+.lb-full{font-size:14px;color:var(--accent)}
+.lightbox img{display:block;width:100%;height:auto;max-height:calc(100vh - 200px);object-fit:contain;border-radius:10px;background:var(--soft)}
+.lb-cap{margin:10px 0 0;font-size:14px;color:var(--ink-3)}.lb-cap b{color:var(--ink)}
