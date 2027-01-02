@@ -311,3 +311,14 @@ nav a:not(.btn){display:none}
 .lb-cap{margin:10px 0 0;font-size:14px;color:var(--ink-3)}.lb-cap b{color:var(--ink)}
 .group-label{margin:8px 0 -10px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 .block>.story-lede{margin:-8px 0 0}
+.traits-head{margin-top:24px;padding-top:28px;border-top:1px solid var(--line)}
+.traits-head h3{margin:0;font-size:22px;letter-spacing:-.01em}
+.traits-head p{margin:6px 0 0;color:var(--ink-3);font-size:17px}
+.prd{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.prd-head{display:flex;flex-direction:column;gap:2px}.prd-head .mono{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}.prd-head b{font-size:17px}
+.prd>p{margin:0;font-size:15px;color:var(--ink-3)}
+.backlog{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.backlog th{text-align:left;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line)}
+.backlog td{padding:9px 10px;vertical-align:top;border-top:1px solid var(--line);color:var(--ink-3)}
+.backlog td:first-child{width:34%;color:var(--ink-2)}.backlog td b{color:var(--accent);margin-right:4px}
+.step-card[open]{grid-column:1/-1}
