@@ -309,3 +309,5 @@ nav a:not(.btn){display:none}
 .lb-full{font-size:14px;color:var(--accent)}
 .lightbox img{display:block;width:100%;height:auto;max-height:calc(100vh - 200px);object-fit:contain;border-radius:10px;background:var(--soft)}
 .lb-cap{margin:10px 0 0;font-size:14px;color:var(--ink-3)}.lb-cap b{color:var(--ink)}
+.group-label{margin:8px 0 -10px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.block>.story-lede{margin:-8px 0 0}
